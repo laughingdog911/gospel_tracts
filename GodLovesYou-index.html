@@ -1,0 +1,1226 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>God Loves You</title>
+  <meta name="description" content="A personal message about God's love and salvation through Jesus Christ.">
+
+  <!-- =========================================
+       1. DESIGN SETTINGS
+       이 부분에서 색상, 글꼴, 페이지 폭 등을 변경
+  ========================================== -->
+  <style>
+    :root {
+      /* EDIT HERE: 전체 색상 */
+      --paper: #f8f4ec;
+      --paper-dark: #eee6d8;
+      --ink: #332f2a;
+      --muted: #82796e;
+      --accent: #947653;
+      --line: #ddd3c4;
+      --white: #fffdf9;
+
+      /* EDIT HERE: 글꼴 */
+      --font-main: "Noto Sans KR", "Apple SD Gothic Neo",
+                   "Malgun Gothic", sans-serif;
+      --font-title: Georgia, "Times New Roman", serif;
+
+      /* EDIT HERE: 본문 최대 너비 */
+      --content-width: 720px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-main);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* HEADER */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248,244,236,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: var(--content-width);
+      margin: auto;
+      padding: 13px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-title);
+      font-size: 17px;
+      letter-spacing: 1.5px;
+      font-weight: bold;
+    }
+
+    .language-switch {
+      display: flex;
+      gap: 5px;
+    }
+
+    .language-switch button {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+
+    .language-switch button.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    /* HERO */
+    .hero {
+      max-width: var(--content-width);
+      margin: auto;
+      padding: 65px 24px 48px;
+      text-align: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-height: 310px;
+      object-fit: cover;
+      border-radius: 3px;
+
+      /* EDIT HERE:
+         이미지 주소를 넣거나 이미지 영역을 삭제할 수 있음 */
+      background: var(--paper-dark);
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: var(--font-title);
+      font-size: clamp(36px, 8vw, 58px);
+      line-height: 1.15;
+      font-weight: normal;
+      margin: 0 0 18px;
+      letter-spacing: -1px;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 auto;
+      max-width: 460px;
+    }
+
+    .scroll-hint {
+      margin-top: 35px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    /* CONTENTS */
+    .contents {
+      max-width: var(--content-width);
+      margin: 0 auto 55px;
+      padding: 0 24px;
+    }
+
+    .contents-box {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 24px 0;
+    }
+
+    .contents-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .contents a {
+      display: block;
+      padding: 7px 0;
+      font-size: 14px;
+      color: var(--muted);
+      transition: color .2s;
+    }
+
+    .contents a:hover {
+      color: var(--accent);
+    }
+
+    .contents-number {
+      font-family: var(--font-title);
+      color: var(--accent);
+      margin-right: 12px;
+    }
+
+    /* MAIN ARTICLE */
+    .article {
+      max-width: var(--content-width);
+      margin: auto;
+      padding: 0 24px 80px;
+    }
+
+    .chapter {
+      padding: 48px 0;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 80px;
+    }
+
+    .chapter-label {
+      font-family: var(--font-title);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-family: var(--font-title);
+      font-size: 29px;
+      font-weight: normal;
+      line-height: 1.35;
+      margin: 0 0 28px;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin: 35px 0 12px;
+      line-height: 1.5;
+    }
+
+    .chapter p {
+      font-size: 15px;
+      margin: 0 0 19px;
+      line-height: 2;
+    }
+
+    /* 성경 구절 */
+    .verse {
+      background: var(--white);
+      border-left: 3px solid var(--accent);
+      padding: 18px 20px;
+      margin: 25px 0;
+      font-size: 14px;
+    }
+
+    .verse-reference {
+      display: block;
+      margin-top: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    /* 네 가지 응답 */
+    .response {
+      margin: 30px 0;
+      padding: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,253,249,.5);
+    }
+
+    .response-title {
+      font-family: var(--font-title);
+      font-size: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    /* 기도문 */
+    .prayer {
+      background: var(--paper-dark);
+      padding: 28px 24px;
+      margin: 35px 0;
+      border-radius: 3px;
+    }
+
+    .prayer p {
+      font-style: italic;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--paper-dark);
+      text-align: center;
+      padding: 45px 24px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer-title {
+      font-family: var(--font-title);
+      font-size: 23px;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .footer a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 언어 전환 */
+    [data-lang-content] {
+      display: none;
+    }
+
+    [data-lang-content].visible {
+      display: block;
+    }
+
+    /* 모바일 화면 */
+    @media (max-width: 480px) {
+      .hero {
+        padding-top: 45px;
+      }
+
+      .chapter {
+        padding: 38px 0;
+      }
+
+      .chapter p {
+        font-size: 14px;
+      }
+
+      h2 {
+        font-size: 25px;
+      }
+
+      .response {
+        padding: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       2. HEADER
+       로고와 언어 전환 버튼
+  ========================================== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="#" class="brand">GOD LOVES YOU</a>
+
+      <!-- EDIT HERE: 언어 버튼 추가 가능 -->
+      <div class="language-switch">
+        <button id="ko-button" class="active"
+                onclick="setLanguage('ko')">한국어</button>
+        <button id="en-button"
+                onclick="setLanguage('en')">EN</button>
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =========================================
+       3. HERO SECTION
+       첫 화면: 제목, 대표 이미지, 소개 문구
+  ========================================== -->
+  <section class="hero">
+
+    <!-- EDIT HERE: 이미지 주소 교체
+         예: images/hero.jpg -->
+    <img
+      class="hero-image"
+      src="images/hero.jpg"
+      alt="God Loves You">
+
+    <div data-lang-content="ko" class="visible">
+      <div class="eyebrow">A MESSAGE FOR YOU</div>
+      <h1>God Loves You</h1>
+      <p class="hero-subtitle">
+        하나님은 당신을 사랑하십니다. <br>
+        당신을 향한 하나님의 사랑에 대해 알아보세요.
+      </p>
+      <div class="scroll-hint">SCROLL TO READ ↓</div>
+    </div>
+
+    <div data-lang-content="en">
+      <div class="eyebrow">A MESSAGE FOR YOU</div>
+      <h1>God Loves You</h1>
+      <p class="hero-subtitle">
+        Discover the love of God for you.
+      </p>
+      <div class="scroll-hint">SCROLL TO READ ↓</div>
+    </div>
+
+  </section>
+
+
+  <!-- =========================================
+       4. TABLE OF CONTENTS
+       각 항목을 누르면 해당 섹션으로 이동
+  ========================================== -->
+  <nav class="contents">
+    <div class="contents-box">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="contents-title">CONTENTS</div>
+        <a href="#section-1"><span class="contents-number">01</span>하나님은 당신을 사랑하십니다</a>
+        <a href="#section-2"><span class="contents-number">02</span>죄와 하나님과의 분리</a>
+        <a href="#section-3"><span class="contents-number">03</span>예수 그리스도를 통한 하나님의 사랑</a>
+        <a href="#section-4"><span class="contents-number">04</span>하나님의 사랑에 응답하기</a>
+        <a href="#section-5"><span class="contents-number">05</span>그리스도 안에서의 새로운 삶</a>
+      </div>
+
+      <div data-lang-content="en">
+        <div class="contents-title">CONTENTS</div>
+        <a href="#section-1"><span class="contents-number">01</span>God Loves You</a>
+        <a href="#section-2"><span class="contents-number">02</span>Sin and Separation from God</a>
+        <a href="#section-3"><span class="contents-number">03</span>God's Love Through Jesus Christ</a>
+        <a href="#section-4"><span class="contents-number">04</span>Respond to God's Love</a>
+        <a href="#section-5"><span class="contents-number">05</span>Your New Life in Christ</a>
+      </div>
+
+    </div>
+  </nav>
+
+
+  <!-- =========================================
+       5. FULL TEXT
+       EDIT HERE: 각 언어별 본문을 붙여넣는 영역
+       <p> 문단 단위로 나누어 넣으면 됨.
+       성경 구절은 <div class="verse"> 사용.
+  ========================================== -->
+  <main class="article">
+
+    <!-- SECTION 1 -->
+    <section class="chapter" id="section-1">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="chapter-label">INTRODUCTION</div>
+        <h2>하나님은 당신을 사랑하십니다</h2>
+
+        <!-- EDIT HERE: 한국어 본문 1 -->
+    
+        <p>사랑하는 친구에게!</p>
+        <p>
+          - 하나님께서 당신을 인격적으로 사랑하신다는 사실을 알고 있나요?<br>
+          - 당신은 하나님의 구원을 직접 경험해 본 적이 있나요? <br>
+          - 예수 그리스도를 당신만의 구주로 영접했나요? <br>
+          - 태어난 이후 지금까지 지은 모든 죄에 대해 하나님의 용서를 받았나요? <br>
+          - 만일 예수님께서 오늘 다시 오신다면, 기쁨으로 당신을 하늘나라에 데려가실까요?
+        </p>
+        
+        <p>
+           이 질문들은 매우 중요합니다. 어쩌면 당신이 평생 마주하게 될 질문들 가운데 가장 중요한 질문들일지도 모릅니다. 
+          하나님은 당신을 인격적으로 사랑하시며, 이 세상의 단 하나 뿐인 당신을 아시며 이름까지 알고 계십니다. 
+          당신은 하나님께 매우 소중한 존재입니다.
+        </p>
+        <p>
+           당신을 향한 하나님의 사랑은 너무나 커서, 하나님께서는 자신이 가지신 가장 귀하고 소중한 선물을 특별히 당신을 위해 주셨습니다. 
+          이 선물은 어떤 사물이나 철학을 통해 나타난 것이 아니라, 하나님의 아들이신 주 예수 그리스도라는 인격을 통해 나타났습니다. 
+          이 전도지를 쓴 목적은 당신이 예수님과 관계를 맺도록 돕는 데 있습니다. 
+          이렇게 예수님을 만나게 된 당신은 위에 제시된 질문들에 자신 있게 "예"라고 대답할 수 있게 될 것입니다.
+        </p>
+        
+      </div>
+
+      <div data-lang-content="en">
+        <div class="chapter-label">INTRODUCTION</div>
+        <h2>God Loves You</h2>
+
+        <!-- EDIT HERE: English text 1 -->
+        <p>Dear Friend!</p>
+        <p>
+          - Do you know that God loves you personally?<br>
+          - Have you personally experienced God's salvation? <br>
+          - Have you received Jesus Christ as your personal Savior? <br>
+          - Have you received God's forgiveness for all the sins you have committed since you were born? <br>
+          - If Jesus were to return today, would He joyfully take you with Him to heaven?
+        </p>
+        
+        <p>
+           These are very important questions, perhaps the most important questions you will ever have to face. 
+          God loves you personally and knows you by name as a unique individual. 
+          In the eyes of this God, you are a very important person.
+        </p>
+        <p>
+           God's love for you is so great that He has offered the greatest and most precious gift He had, especially for you. 
+          This gift was not revealed through a thing or a philosophy, but through the person of His Son, the Lord Jesus Christ. 
+          The purpose of the author of this tract is to help you enter into a relationship with Jesus, 
+          so that you may confidently answer "Yes" to the questions asked above.
+        </p>
+
+    </section>
+
+
+    <!-- SECTION 2 -->
+    <section class="chapter" id="section-2">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="chapter-label">THE PROBLEM</div>
+        <h2>죄와 하나님과의 분리</h2>
+
+        <!-- EDIT HERE: 한국어 본문 2 -->
+        <p>
+           당신이 예수님을 만나기 전 알아야 하는 첫번째 사실입니다: 
+          하나님께서는 거룩하시고, 의로우시며, 사랑이 많으신 분이십니다. 
+          반면 인간은 죄인입니다. 
+          인간의 죄성은 여러 가지 모습으로 드러납니다. 해서는 안 될 일을 합니다.
+        </p>
+        <p>
+          대부분의 사람은 거짓말을 하고, 어떤 사람들은 간음이나 음행을 저지르며, 또 어떤 사람들은 시기하거나 탐욕을 부립니다. 
+          어떤 사람들은 크고 작은 물건을 훔치고, 어떤 사람들은 쓸데없는 말을 늘어놓습니다. 
+          어떤 사람들은 교만하고 거만하며, 또 어떤 사람들은 사기를 치기도 합니다. 
+          다른 사람들을 타락시키거나 스스로 타락에 빠지는 사람들도 있고, 특정한 사람을 미워하는 사람들도 있습니다. 
+          어떤 사람들은 음란한 글을 읽거나 동영상을 찾아 보며, 많은 사람들은 술이나 돈의 노예가 되어 살아갑니다.
+          어떤 사람들은 이기적이고 믿음이 없으며, 또 어떤 사람들은 주술을 믿고 무당을 찾습니다. 
+          자신을 보호하기 위해 부적이나 주술적인 물건을 지니고 다니는 사람들도 있습니다.
+        </p>
+        <p>
+          성경은 이렇게 말씀합니다.
+        </p>
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          모든 사람이 죄를 범하였으매 하나님의 영광에 이르지 못하더니
+          <span class="verse-reference">로마서 3:23</span>
+        </div>
+
+        <p> 
+           겉으로는 죄를 짓지 않은 사람들처럼 보여도, 마음속으로는 죄를 지었습니다.
+          예수 그리스도의 가르침에 따르면, 어떤 여자나 남자, 곧 소녀나 소년을 음욕을 품고 바라본다면, 
+          이미 마음속으로 그 사람과 함께 음란한 죄를 지은 것입니다(마태복음 5:28). 
+          또한 누군가를 미워한다면, 이미 마음속으로 살인을 저지른 것입니다(요한일서 3:15). 
+          그러므로 생각과 말과 행동으로 짓는 모든 죄는 하나님 앞에서 심각한 것입니다.
+        </p>
+        <p>
+           이 땅에는 한 번도 죄를 짓지 않은 사람이 아무도 없습니다. 
+          어떤 사람들은 다른 사람들보다 더 많은 죄를 지었을 수 있지만, 모든 사람이 죄를 지었기 때문에 모두가 하나님 앞에서 죄인입니다. 
+          당신 역시 예외가 아닙니다. 성경은 이렇게 말씀하기 때문입니다.
+        </p>
+
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          만일 우리가 죄가 없다고 말하면 스스로를 속이는 것이요, <br>
+          또 진리가 우리 속에 있지 아니할 것이요
+          <span class="verse-reference">요한일서 1:8</span>
+        </div>
+        <p>
+          이처럼 하나님의 말씀과 우리의 양심, 그리고 우리의 행위 모두가 우리가 죄를 지었다고 말하고 있습니다.
+        </p>
+
+        <p>
+           죄는 인간을 하나님으로부터 떼어 놓습니다. 
+          하나님께서는 거룩하시기 때문에 죄인인 인간과 참된 관계를 맺으실 수 없습니다. 
+          따라서 죄는 인간과 하나님 사이에 깊은 틈을 만들어 놓았습니다. 
+          인간은 이 틈을 메우기 위해 여러 가지 방법을 시도해 왔습니다. 
+          기도하거나, 교회에 다니거나, 스스로 착하다고 여기는 많은 선행을 하기도 합니다. 
+          그러나 그 틈은 여전히 그대로 입니다. 
+          사실 하나님께서는 인간이 자신의 노력으로 행하는 모든 선한 행위에도 죄의 흔적이 묻어 있다고 여기십니다.
+        </p>
+        
+        <p>성경은 이렇게 말씀합니다.</p>
+
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          우리는 다 부정한 자 같아서 우리의 의는 다 더러운 옷 같으며
+          <span class="verse-reference">이사야 64:6</span>
+        </div>
+
+        <p>
+          인간의 선함이 아무리 높은 수준에 이르더라도 그 동기에는 불순한 마음이 섞여 있기 때문에, 우리의 행위는 더럽혀져 있습니다.
+        </p>
+
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          율법의 행위로 그의 앞에 의롭다 하심을 얻을 육체가 없나니
+          <span class="verse-reference">로마서 3:20</span>
+        </div>
+
+        <p>
+           죄는 인간을 하나님으로부터 멀어지게 할 뿐만 아니라, 그에 따른 대가도 가져옵니다. 
+          그 대가는 지옥에서 하나님과 영원히 떨어지게 되는 것입니다.
+          죄 가운데 계속 살아가며 회개하기를 거부하는 사람은 마지막 날에 불못에 던져질 것입니다.
+          이러한 죄의 대가는 슬픔 가득한 삶과 깨어진 가정, 목적 없이 살아가는 삶 등으로 이미 지금도 나타나기 시작했습니다.
+          그러나 죄로 인해 지금 우리가 겪는 모든 고통도, 
+          그리스도를 거부함으로 지옥에 가게 될 사람들이 겪을 고통에 비하면 아무것도 아닙니다. 
+          그들이 그리스도를 적극적으로 거부했든, 소극적으로 거부했든 마찬가지입니다.
+        </p>
+
+      </div>
+
+      </div>
+
+      <div data-lang-content="en">
+        <div class="chapter-label">THE PROBLEM</div>
+        <h2>Sin and Separation from God</h2>
+
+        <!-- EDIT HERE: English text 2 -->
+        <p>
+           The first thing you should know is that God is holy, righteous, and loving. 
+          Man, on the other hand, is a sinner. His sinful nature manifests itself in many ways. 
+          For example, he does things he ought not to do.
+        </p>
+        <p>
+           Most people lie; some commit adultery or fornication, while others are envious or greedy. 
+          Some people steal things, whether small or great; others engage in useless talk. 
+          Some are proud and arrogant, while others deceive people. 
+          There are those who corrupt others or allow themselves to be corrupted. 
+          Others hate one person or another. Some read immoral books and magazines, 
+          while many are slaves to alcohol or money. 
+          Some are selfish and unbelieving; others believe in witchcraft and practice it. 
+          Still others carry talismans and magical objects to protect themselves.
+        </p>
+        <p>
+          The Bible says:
+        </p>
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          For all have sinned and fall short of the glory of God.
+          <span class="verse-reference">Romans 3:23</span>
+        </div>
+
+        <p> 
+          Even those who have not sinned openly have sinned in their hearts.
+          According to the teaching of Jesus Christ, if you look at a girl or a boy, 
+          a woman or a man, with lustful desire, you have already committed immorality
+           with that person in your heart (Matthew 5:28). 
+           And if you hate someone, you have already committed murder in your heart (1 John 3:15). 
+           Thus, sins committed in thought, word, and deed are all serious before God.
+        </p>
+        <p>
+          There is no one on earth who has never sinned. 
+          Some have sinned more than others, but because everyone has sinned, 
+          everyone is guilty before God. 
+          You are no exception, for the Bible says:
+        </p>
+
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          If we claim to be without sin, we deceive ourselves, and the truth is not in us.
+          <span class="verse-reference">1 John 1:8</span>
+        </div>
+        <p>
+          Thus, the Word of God, our conscience, and our actions all bear witness to the fact that we have sinned.
+        </p>
+
+        <p>
+          Thus, the Word of God, our conscience, and our actions all bear witness to the fact that we have sinned. 
+          Sin separates man from God, because a holy God cannot have a genuine relationship with sinful human beings. 
+          Sin has created a gulf between man and God. 
+          Although man has tried in many ways to bridge this gulf, 
+          for example, through prayer, by going to church, and by doing many things he considers to be good deeds, 
+          the gulf remains. 
+          In fact, God considers all the good deeds that man performs through his own efforts to be tainted by sin. 
+          
+        </p>
+        
+        <p>The Bible says:</p>
+
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          All of us have become like one who is unclean, and all our righteous acts are like filthy rags.
+          <span class="verse-reference">Isaiah 64:6</span>
+        </div>
+
+        <p>
+          Our works are defiled because human goodness, even at its highest level, is tainted by impure motives.
+        </p>
+
+        <p>The Word of God says: </p>
+        <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          Therefore no one will be declared righteous in God’s sight by the works of the law.
+          <span class="verse-reference">Romans 3:20</span>
+        </div>
+
+        <p>
+          Sin does not only separate man from God. It also has a consequence, a wage. 
+          This wage is eternal separation from God in hell. 
+          Anyone who continues to live in sin and refuses to repent will be thrown into the lake of fire on the last day. 
+          This consequence of sin has also already begun to manifest itself 
+          in the present through sorrow, broken families, aimless lives, and so on. 
+          However, all the suffering we experience today because of sin is nothing compared 
+          to the agony of those who will be in hell for having rejected Christ, whether passively or actively.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- SECTION 3 -->
+    <section class="chapter" id="section-3">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="chapter-label">THE SOLUTION</div>
+        <h2>예수 그리스도를 통한 하나님의 사랑</h2>
+
+        <!-- EDIT HERE: 한국어 본문 3 -->
+        <p> 
+          모든 인간은 죄인이며 하나님의 심판과 형벌을 마땅히 받아야 하지만, 
+          그럼에도 불구하고 하나님께서는 우리를 사랑하십니다.
+          하나님께서는 우리를 너무나 사랑하셔서, 
+          우리 가운데 대체 불가한 자신의 독생자 예수님을 보내셨습니다. 
+          우리 각자가 자신의 죄 때문에 죽어야 했지만, 
+          하나님께서는 과거와 현재와 미래의 우리의 모든 죄를 예수 그리스도가 담당하게 하시고, 
+          십자가에서 모든 죄에 대한 형벌을 단번에 내리셨습니다.
+        </p>
+
+        <p>
+          예수님께서는 원래 당신이 죽어야 할 그 자리에서 대신 죽으셨습니다. 
+          당신과 같은 죄인이 용서받을 수 있도록, 자신의 거룩하고 무죄한 피를 흘리셨습니다.
+          예수님께서는 인간과 하나님 사이를 가로막고 있던 틈새 위에 다리를 놓으셨으며, 
+          죄인들이 하나님과 화목할 수 있는 새로운 길을 여셨습니다.
+          예수님께서는 십자가에서 이 모든 일을 이루셨고, 
+          죽은 자 가운데서 다시 살아나심으로 하나님께서 죄인들을 위한 사역을 
+          자신을 통해 온전히, 기쁘게 이루셨다는 사실을 증명하셨습니다.
+        </p>
+
+        <p>
+          이제 예수님께서는 영원히 살아계십니다. 
+          그리고 자신의 죄를 진심으로 회개하고, 그 죄를 버리며, 
+          예수님을 자신의 구주로 영접하는 모든 죄인을 용서하시기를 원하십니다. 
+          예수님께서는 지금 바로 당신을 용서하시고, 당신에게 새로운 생명을 주시며, 
+          당신의 이름을 영원한 생명의 책에 기록하여 결코 멸망하지 않게 하기를 원하십니다. 
+          그리스도 안에서 하나님께서는 모든 죄의 대가를 치르셨습니다. 
+          이제 남은 일은 당신을 향한 하나님의 사랑에 당신이 응답하는 것뿐입니다.
+        </p>
+
+        <p>
+          하나님께서 당신을 용서하시고 영원한 생명을 주시기를 원한다면, 
+          당신은 충분히 깊게 생각한 후, 다음의 네 단계를 따라 하시면 됩니다.
+        </p>
+
+      </div>
+
+      <div data-lang-content="en">
+        <div class="chapter-label">THE SOLUTION</div>
+        <h2>God's Love Through Jesus Christ</h2>
+
+        <!-- EDIT HERE: English text 3 -->
+        <p> 
+          Although all human beings are sinners and justly deserve God's judgment and punishment, God nevertheless loves us. 
+          He loves us so much that He sent His only Son, Jesus. 
+          Each one of us should have died because of our own sins, 
+          but God placed all our sins, past, present, and future, upon Jesus Christ and punished sin once and for all on the cross.
+        </p>
+
+        <p>
+          Jesus died in the very place where you should have died. 
+          He shed His divine and innocent blood so that a sinner like you could be forgiven. 
+          He built a bridge across the gulf that separates man from God and opened a new way through which sinners can be reconciled to God. 
+          Jesus accomplished all this on the cross, and He rose from the dead to prove that God was satisfied with His work on behalf of sinners.
+        </p>
+
+        <p>
+          From then on, He lives forever to forgive all sinners who sincerely repent of their sins, 
+          turn away from them, and receive Him as their Savior. 
+          He wants to forgive you NOW, give you new birth, and write your name in the Book of Eternal Life, 
+          so that you will never perish. 
+          In Christ, God has paid the price for all sins. 
+          All that remains for you to do is to respond to the love He has for you.
+        </p>
+
+        <p>
+          There are four things you must seriously consider and put into practice 
+          if you want God to forgive you and give you eternal life.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- SECTION 4 -->
+    <section class="chapter" id="section-4">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="chapter-label">YOUR RESPONSE</div>
+        <h2>하나님의 사랑에 응답하기</h2>
+
+        <!-- ADMIT -->
+        <div class="response">
+          <div class="response-title">01. ADMIT</div>
+          <h3>인정하십시오</h3>
+          <!-- EDIT HERE: ADMIT 본문 -->
+          <p> 
+            당신은 본성과 습관 모두에서 죄인이며, 
+            자신의 노력만으로는 구원받을 희망이 전혀 없다는 사실을 인정하십시오. 
+            생각과 말과 행동으로 당신이 직접 하나님께 죄를 지었다는 사실을 하나님께 고백하십시오. 
+            진실한 기도로 당신의 모든 죄를 하나하나 하나님께 고백하십시오. 
+            기억나는 죄는 하나도 빠뜨리지 마십시오. 
+            자신의 죄를 목록으로 작성해 보는 것도 도움이 될 것입니다. 
+            하나님의 용서를 받은 후 그 종이는 태워버리면 됩니다.
+          </p>
+
+          <p>
+            이 모든 과정에서 당신이 지은 죄가 하나님의 마음을 아프게 했다는 사실을 깨닫고, 
+            진심으로 죄를 뉘우쳐야 합니다. 
+            그런 다음, 단번에 당신의 악한 행실에서 돌아서고 그것들을 완전히 버리십시오. 
+            도둑질을 했다면 더 이상 도둑질하지 마십시오. 간음이나 음행을 저질렀다면 더 이상 그렇게 하지 마십시오.
+            삶의 모든 영역에서 죄를 철저히 버리려는 마음이 없다면 하나님께서는 당신을 용서하지 않으실 것입니다. 
+            그러나 당신이 진심으로 돌아섰다면, 하나님께서는 죄를 버릴 수 있는 힘을 주실 것입니다.
+          </p>
+        </div>
+
+        <!-- BELIEVE -->
+        <div class="response">
+          <div class="response-title">02. BELIEVE</div>
+          <h3>믿으십시오</h3>
+          <!-- EDIT HERE: BELIEVE 본문 -->
+          <p>하나님의 아들이신 예수 그리스도께서 유일한 길이요, 유일한 진리요, 유일한 생명이심을 믿으십시오.</p>
+          <p>예수님께서는 이렇게 말씀하셨습니다.</p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            내가 곧 길이요 진리요 생명이니 나로 말미암지 않고는 아버지께로 올 자가 없느니라
+            <span class="verse-reference">요한복음 14:6</span>
+          </div>
+
+          <p>또한 성경은 이렇게 말씀합니다.</p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            하나님은 한 분이시요 또 하나님과 사람 사이에 중보자도 한 분이시니 <br>
+            곧 사람이신 그리스도 예수라 그가 모든 사람을 위하여 자기를 대속물로 주셨으니
+            <span class="verse-reference">디모데전서 2:5-6</span>
+          </div>
+
+          <p>
+            이 말씀을 믿는다면, 예수 그리스도와 인격적인 관계를 맺지 않고도 
+            하나님과 화목할 수 있다고 주장하는 다른 모든 종교적 체계나 철학은 믿을 수 없게 될 것입니다.
+            예수 그리스도를 믿는다면 그분을 영접하는 것은 당연한 수순입니다. 
+            성경은 이렇게 말씀하기 때문입니다.
+          </p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            영접하는 자 곧 그 이름을 믿는 자들에게는 하나님의 자녀가 되는 권세를 주셨으니
+            <span class="verse-reference">요한복음 1:12</span>
+          </div>
+
+        </div>
+
+        <!-- CONSIDER -->
+        <div class="response">
+          <div class="response-title">03. CONSIDER</div>
+          <h3>생각하십시오</h3>
+          <!-- EDIT HERE: CONSIDER 본문 -->
+          <p>예수님을 따르기 위해 치러야 할 대가를 생각하십시오.
+            예수님께서는 자신을 따르려는 사람은 누구나 자기를 부인해야 한다고 말씀하셨습니다. 
+            자기 부인이란 재정적이든 사회적이든 그 밖의 어떤 것이든, 
+            이기적인 자기 이익을 포기하는 것을 포함합니다.
+          </p>
+          <p>
+            예수님께서는 또한 자신의 제자들이 자기 십자가를 지고 예수님 따르기를 원하십니다. 
+            당신은 매일 자신의 이익보다 그리스도의 뜻을 앞세울 준비가 되어 있습니까? 
+            예수님께서 당신을 새로운 방향으로 이끄실 때 그 인도하심을 따를 준비가 되어 있습니까? 
+            필요하다면 그분을 위해 고난받고 죽을 각오가 되어 있습니까?
+          </p>
+          
+          <p>예수님께서는 이렇게 말씀하셨습니다.</p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          내가 세상에 화평을 주러 온 줄로 생각하지 말라 <br>
+          화평이 아니요 검을 주러 왔노라 ...<br>
+          사람의 자기 집안 식구나 아버지나 어머니를 나보다 더 사랑하는 자는 내게 합당하지 아니하고  <br>
+          아들이나 딸을 나보다 더 사랑하는 자도 내게 합당하지 아니하며 <br>
+          또 자기 십자가를 지고 나를 따르지 않는 자도 내게 합당하지 아니하니라
+          <span class="verse-reference">마태복음 10:34-38</span>
+        </div>
+
+        <p>
+          예수님을 따르는 것은 분명 큰 대가를 요구합니다.
+          그러나 평안과 기쁨과 영원한 생명과 같은 하나님의 선물은 당신이 치러야 할 그 어떤 대가보다 
+          훨씬 더 귀중합니다. 그렇다면 예수님을 선택하는 것은 최선의 선택입니다.
+        </p>
+        <p>
+          예수님께서는 결단이 불분명한 사람들과 함께하지 않으십니다. 그분은 전적인 헌신을 요구하십니다. 
+          어떤 대가를 치르더라도 예수님을 따를 준비가 된 사람들만을 받아들이시며, 오직 그런 사람들만을 용서하실 것입니다. 
+          이 점을 깊이 생각하고, 예수님을 따르기 위해 당신이 치러야 할 대가가 무엇인지 헤아려 보십시오.
+        </p>
+        <p>
+          어떤 대가를 치르더라도 예수님을 따르기로 결심했다면, 이제 다음과 같이 해야 합니다.
+        </p>
+        </div>
+
+        <!-- DO SOMETHING -->
+        <div class="response">
+          <div class="response-title">04. DO SOMETHING</div>
+          <h3>행동으로 옮기십시오</h3>
+          <!-- EDIT HERE: DO SOMETHING 본문 -->
+        <p>
+          예수님을 당신의 마음과 삶 속으로 초대하십시오.
+        </p>
+        <p>
+          예수님께서는 이렇게 말씀하십니다.
+        </p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          볼지어다 내가 문 밖에 서서 두드리노니 <br>
+          누구든지 내 음성을 듣고 문을 열면  <br>
+          내가 그에게로 들어가 그와 더불어 먹고 그는 나와 더불어 먹으리라
+          <span class="verse-reference">요한계시록 3:20</span>
+        </div>
+
+        <p>
+          성령님의 인도하심을 따라, 다음과 같은 기도를 드려보지 않겠습니까?
+        </p>
+
+        </div>
+
+        <!-- EDIT HERE: 영접 기도문 -->
+        <div class="prayer">
+          <h3>함께 드리는 기도</h3>
+          <p>
+            "주 예수님, 저는 비참한 죄인입니다. <br>
+            주님께 저의 죄를 고백했고, 그 죄들을 완전히 버렸습니다. <br>
+            주님께서 저를 위해 십자가에서 죽으셨다는 것을 온 마음으로 믿습니다. <br>
+            지금 제 마음속으로 들어오셔서, 주님의 모든 길로 저를 인도하실 수 있도록 제 삶을 온전히 다스려 주세요. <br>
+            제가 결코 멸망하지 않고, 언젠가 주님과 함께 하늘나라에 들어갈 수 있도록 제 이름을 생명책에 기록해 주세요. <br>
+            주님, 바로 지금 이 일을 이루어 주시기 원합니다. <br>
+            아멘."
+          </p>
+        </div>
+
+      </div>
+
+
+
+      <div data-lang-content="en">
+        <div class="chapter-label">YOUR RESPONSE</div>
+        <h2>Respond to God's Love</h2>
+
+        <div class="response">
+          <div class="response-title">01. ADMIT</div>
+          <h3>Admit</h3>
+          <!-- EDIT HERE: English ADMIT -->
+          <p> 
+            Admit that you are a sinner by nature and by habit, and that you have no hope of being saved through your own efforts. 
+            Tell God that you have personally sinned against Him in thought, word, and deed. 
+            In a sincere prayer, confess all your sins to Him, one by one. Do not leave out any sin that you can remember. 
+            It may be helpful to make a list of your sins on a sheet of paper, which you can burn after receiving God's forgiveness.
+          </p>
+
+          <p>
+            As you do all this, you must sincerely feel sorrow for your sins, because they grieve the heart of God. 
+            Then, once and for all, turn away from your evil ways and abandon them. 
+            If you have been stealing, steal no more; if you have committed adultery or fornication, do so no more. 
+            God will not forgive you if you are unwilling to completely renounce sin in every area of your life. 
+            But if you are sincere, He will give you the strength to turn away from sin.
+          </p>
+
+        </div>
+
+        <div class="response">
+          <div class="response-title">02. BELIEVE</div>
+          <h3>Believe</h3>
+          <!-- EDIT HERE: English BELIEVE -->
+          <p>Believe that Jesus Christ, the Son of God, is the only way, the only truth, and the only life.</p>
+          <p>Jesus said:</p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            I am the way, the truth, and the life: no man cometh unto the Father, but by me.
+            <span class="verse-reference">John 14:6</span>
+          </div>
+
+          <p>And the Bible says: </p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            For there is one God and one mediator between God and mankind, the man Christ Jesus, <br>
+            who gave himself as a ransom for all people.
+            <span class="verse-reference">1 Timothy 2:5-6</span>
+          </div>
+
+          <p>
+            If you believe this, you will reject every other religious system or philosophy 
+            that claims a person can be reconciled with God apart from a personal relationship with Jesus Christ. 
+            If you believe in Jesus Christ, you will seek to receive Him, for the Bible says:
+          </p>
+          
+          <!-- EDIT HERE: 성경 구절 예시 -->
+          <div class="verse">
+            Yet to all who did receive him, to those who believed in his name, he gave the right to become children of God.
+            <span class="verse-reference">John 1:12</span>
+          </div>
+        </div>
+
+        <div class="response">
+          <div class="response-title">03. CONSIDER</div>
+          <h3>Consider</h3>
+          <!-- EDIT HERE: English CONSIDER -->
+          <p>
+            Consider the cost of following Him. 
+            Jesus said that everyone who wants to follow Him must deny themselves. 
+            This means giving up selfish interests, whether financial, social, or otherwise.
+          </p>
+          <p>
+            He also wants His disciples to take up their cross and follow Him. 
+            Are you ready to put Christ's interests before your own every day? 
+            Are you ready to let Him lead you in new directions? 
+            Are you willing to suffer and even die for Him, if necessary?
+          </p>
+          
+          <p>Jesus said: </p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          Do not suppose that I have come to bring peace to the earth. <br>
+          I did not come to bring peace, but a sword. <br> 
+          For I have come to turn a man against his father, <br>
+          a daughter against her mother, a daughter-in-law against her mother-in-law -<br>
+           a man’s enemies will be the members of his own household. <br>
+           Anyone who loves theri faither or mother more than me is not worthy of me; <br>
+           anyone who loves their son or daughter more than me is not worthy of me. <br>
+           Whoever does not take up their cross and follow me is not worthy of me.
+          <span class="verse-reference">Matthew 10:34-38</span>
+        </div>
+
+        <p>
+          This certainly comes at a great cost, but God's gifts, 
+          such as peace, joy, eternal life, and so on, are far more valuable than anything it might cost you. 
+          You would do well to choose Him.
+        </p>
+        <p>
+          Jesus will have nothing to do with those who make half-hearted decisions; 
+          He demands total commitment. He will receive only those who are ready to follow Him at any cost, 
+          and He will forgive only those who are willing to do so.
+        </p>
+        <p>
+          Think about this and consider what it will cost you to follow Him. 
+          If you have decided to follow Him at any cost, then you must:
+        </p>
+        </div>
+
+        <div class="response">
+          <div class="response-title">04. DO SOMETHING</div>
+          <h3>Do Something</h3>
+          <!-- EDIT HERE: English DO SOMETHING -->
+          <!-- EDIT HERE: DO SOMETHING 본문 -->
+        <p>
+          Invite Jesus to come into your heart and your life.
+        </p>
+        <p>
+          He says:
+        </p>
+
+          <!-- EDIT HERE: 성경 구절 예시 -->
+        <div class="verse">
+          Here I am! I stand at the door and knock. <br>
+          If anyone hears my voice and opens the door, <br>
+          I will come in and eat with that person, and they with me.
+          <span class="verse-reference">Revelation 3:20</span>
+        </div>
+
+        <p>
+          Would you like to pray a prayer like the following, 
+          or another prayer as the Holy Spirit leads you?
+        </p>
+
+        </div>
+
+        <div class="prayer">
+          <h3>A Prayer</h3>
+          <!-- EDIT HERE: English prayer -->
+          <p>
+            "Lord Jesus, I am a miserable sinner. <br>
+            I have confessed my sins to You and completely abandoned them. <br>
+            I believe with all my heart that You died on the cross for me. <br>
+            Come into my heart now, and have complete freedom to lead me in all Your ways. <br>
+            Write my name in the Book of Life so that I may never perish, but may one day be with You in heaven. <br>
+            Do this right now, Lord. Amen."
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- SECTION 5 -->
+    <section class="chapter" id="section-5">
+
+      <div data-lang-content="ko" class="visible">
+        <div class="chapter-label">A NEW LIFE</div>
+        <h2>그리스도 안에서의 새로운 삶</h2>
+
+        <!-- EDIT HERE: 한국어 마무리 본문 -->
+        <p>
+          당신이 진심으로 이 기도를 드렸다면, 
+          예수님께서는 당신을 용서하셨으며 바로 그 순간 당신을 하나님의 자녀로 삼으셨습니다.
+        </p>
+
+        <p>
+          예수님께서는 당신의 모든 죄를 지우시고 기억하지 않으시며, 
+          이제 당신은 마치 한 번도 죄를 짓지 않은 사람처럼 그분 앞에 서게 되었습니다 (히브리서 10:16-17).
+        </p>
+
+        <p>
+          당신은 영원한 생명을 얻었습니다 (요한일서 5:11-13).
+        </p>
+
+        <p>
+          당신은 거듭났습니다. 완전히 새로운 피조물이 되었으며, 이전의 삶은 지나갔습니다 (고린도후서 5:17).
+        </p>
+
+        <p>
+          당신은 구원받았습니다 (로마서 10:9-10).
+        </p>
+
+        <p>
+          하나님 앞에서 새롭게 된 당신의 모습을 기뻐하시면 됩니다! 
+          하나님의 사랑과 용서, 그리고 놀라운 구원에 대해 하나님께 감사드리세요! 
+          지금 바로 다른 사람들에게도 그리스도 안에서 시작된 당신의 새로운 삶을 전하기 시작하세요!
+        </p>
+
+        <p>
+          저희에게도 즉시 편지를 보내 주시기 바랍니다. 
+          저희가 당신을 위해 기도하겠습니다. 
+          가능하다면 당신을 격려할 사람도 보내드리겠습니다. <br>
+          당신의 편지는 직접 읽고 처리할 것이며, 모든 내용은 비밀로 유지됩니다.
+        </p>
+      </div>
+
+      <div data-lang-content="en">
+        <div class="chapter-label">A NEW LIFE</div>
+        <h2>Your New Life in Christ</h2>
+
+        <!-- EDIT HERE: English closing text -->
+        <p>
+          If you have prayed this prayer sincerely, 
+          then Jesus has forgiven you and has made you a child of God this very moment.
+        </p>
+
+        <p>
+          He has blotted out and forgotten all your sins, and you now stand before Him as though you had never sinned (Hebrews 10:16-17).
+        </p>
+
+        <p>
+          You have eternal life (1 John 5:11-13).
+        </p>
+
+        <p>
+          You have been born again; you are an entirely new creation, and the old has passed away (2 Corinthians 5:17).
+        </p>
+
+        <p>
+          You are saved (Romans 10:9-10).
+        </p>
+
+        <p>
+          Rejoice in your new standing before God. 
+          Thank Him for His love, His forgiveness, His wonderful salvation, and so much more. 
+          Begin right away to tell others about your new life in Christ.
+        </p>
+
+        <p>
+          Write to me immediately. I will pray for you, and if possible, I will send someone to encourage you. <br>
+          Your letter will be read and handled personally and confidentially.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================================
+       6. FOOTER
+       제작 정보, 연락처, 추가 링크
+  ========================================== -->
+  <footer class="footer">
+
+    <div class="footer-title">God Loves You</div>
+
+    <div data-lang-content="ko" class="visible">
+      하나님의 사랑이 당신과 함께하기를 바랍니다.
+    </div>
+
+    <div data-lang-content="en">
+      May the love of God be with you.
+    </div>
+
+    <!-- EDIT HERE: 제작자 또는 단체 정보 -->
+    <p>© God Loves You · All rights reserved.</p>
+
+    <!-- EDIT HERE: 연락처나 관련 웹사이트 -->
+    <!-- <a href="mailto:your@email.com">Contact us</a> -->
+
+  </footer>
+
+
+  <!-- =========================================
+       7. LANGUAGE SWITCH FUNCTION
+       새 언어를 추가할 때 이 부분을 확장
+  ========================================== -->
+  <script>
+    function setLanguage(language) {
+
+      // 현재 언어에 해당하는 콘텐츠만 표시
+      document.querySelectorAll("[data-lang-content]").forEach(
+        function(element) {
+          element.classList.toggle(
+            "visible",
+            element.dataset.langContent === language
+          );
+        }
+      );
+
+      // 언어 버튼의 활성 상태 변경
+      document.getElementById("ko-button")
+        .classList.toggle("active", language === "ko");
+
+      document.getElementById("en-button")
+        .classList.toggle("active", language === "en");
+
+      // 브라우저에 현재 페이지 언어 표시
+      document.documentElement.lang = language;
+
+      // 언어 전환 시 페이지 상단으로 이동
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+
+</body>
+</html>
